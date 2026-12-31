@@ -1,0 +1,10 @@
+{
+  "name": "FUELMAP INDIA",
+  "short_name": "FUELMAP",
+  "description": "Smart Fuel, Vehicle Intelligence and Mobility Management Ecosystem for India",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "icons": []
+}
