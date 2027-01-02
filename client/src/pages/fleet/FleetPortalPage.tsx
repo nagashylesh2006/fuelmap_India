@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Download, Plus, Printer } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
-import { apiFetch, formatINR, getToken } from '../../api/client';
+import { apiFetch, apiUrl, formatINR, getToken } from '../../api/client';
 import { FuelGauge } from '../../components/FuelGauge';
 import { FuelTag } from '../../components/StatusTags';
 
@@ -42,7 +42,7 @@ export function FleetPortalPage() {
   };
 
   const downloadCsv = async () => {
-    const res = await fetch(`/api/fleet/export.csv${orgId ? `?orgId=${orgId}` : ''}`, {
+    const res = await fetch(apiUrl(`/api/fleet/export.csv${orgId ? `?orgId=${orgId}` : ''}`), {
       headers: { Authorization: `Bearer ${getToken()}` },
     });
     const blob = await res.blob();

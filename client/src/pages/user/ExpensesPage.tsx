@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Download, Printer, Plus } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
-import { apiFetch, formatINR, getToken } from '../../api/client';
+import { apiFetch, apiUrl, formatINR, getToken } from '../../api/client';
 import type { Vehicle } from '../../types/models';
 import { FuelTag } from '../../components/StatusTags';
 
@@ -57,7 +57,7 @@ export function ExpensesPage() {
   };
 
   const downloadCsv = async () => {
-    const res = await fetch('/api/expenses/export.csv', {
+    const res = await fetch(apiUrl('/api/expenses/export.csv'), {
       headers: { Authorization: `Bearer ${getToken()}` },
     });
     const blob = await res.blob();

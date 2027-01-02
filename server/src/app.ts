@@ -19,10 +19,28 @@ import { adminRouter } from './routes/adminRoutes.js';
 export function createApp() {
   const app = express();
 
+  const allowedOrigins = env.corsOrigin
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   app.use(helmet({ crossOriginResourcePolicy: false }));
   app.use(
     cors({
-      origin: [env.corsOrigin, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+      origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        const clean = origin.replace(/\/+$/, '');
+        if (
+          allowedOrigins.includes('*') ||
+          allowedOrigins.includes(clean) ||
+          clean === 'http://localhost:5173' ||
+          clean === 'http://127.0.0.1:5173' ||
+          clean.endsWith('.vercel.app')
+        ) {
+          return callback(null, true);
+        }
+        return callback(null, false);
+      },
       credentials: true,
     })
   );

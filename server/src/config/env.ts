@@ -14,6 +14,8 @@ export const env = {
   dbClient: (process.env.DB_CLIENT || 'sqlite').toLowerCase(),
   sqlitePath: process.env.SQLITE_PATH
     ? path.resolve(process.env.SQLITE_PATH)
+    : process.env.VERCEL
+    ? '/tmp/fuelmap.sqlite'
     : path.resolve(__dirname, '../../data/fuelmap.sqlite'),
   supabaseUrl: (process.env.SUPABASE_URL || '').replace(/\/$/, ''),
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',

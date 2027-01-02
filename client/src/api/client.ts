@@ -1,5 +1,18 @@
 const TOKEN_KEY = 'fm_token';
 
+const RAW_API_BASE = String(import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+
+/** Builds full backend URL using VITE_API_URL when configured, or same-origin /api locally. */
+export function apiUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  if (!RAW_API_BASE) return normalized;
+  // Avoid double /api if user passed https://host/api as VITE_API_URL
+  if (RAW_API_BASE.endsWith('/api') && normalized.startsWith('/api/')) {
+    return `${RAW_API_BASE}${normalized.slice(4)}`;
+  }
+  return `${RAW_API_BASE}${normalized}`;
+}
+
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }
@@ -21,7 +34,7 @@ export async function apiFetch<T = unknown>(
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(apiUrl(path), { ...options, headers });
   const text = await res.text();
   let json: unknown = null;
   try {
@@ -30,6 +43,11 @@ export async function apiFetch<T = unknown>(
     json = { message: text };
   }
   if (!res.ok) {
+    if (res.status === 405 && !RAW_API_BASE) {
+      throw new Error(
+        'Backend API is not connected (405). Set VITE_API_URL in Vercel Environment Variables to your deployed backend URL and redeploy.'
+      );
+    }
     const errMsg =
       json && typeof json === 'object' && 'error' in json
         ? String((json as { error: unknown }).error)

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Download, Save } from 'lucide-react';
-import { apiFetch, getToken } from '../../api/client';
+import { apiFetch, apiUrl, getToken } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { LANGUAGES } from '../../i18n/translations';
 
@@ -41,7 +41,7 @@ export function SettingsPage() {
   };
 
   const exportData = async () => {
-    const res = await fetch('/api/auth/export-my-data', {
+    const res = await fetch(apiUrl('/api/auth/export-my-data'), {
       headers: { Authorization: `Bearer ${getToken()}` },
     });
     const text = await res.text();
